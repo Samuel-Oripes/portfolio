@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Projetos | Samuel Oripes</title>
+	<meta name="description" content="Projetos de Samuel Oripes: loja on-line, comando por gestos, clube do livro, jogos e mais.">
+
+	<!-- Os estilos, do mais geral para o mais específico. A ordem importa: em caso de empate, vale o último. -->
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/componentes.css">
+	<link rel="stylesheet" href="css/paginas.css">
+	<link rel="stylesheet" href="css/animacoes.css">
+
+	<!-- Roda antes de a página aparecer e decide quais animações vão funcionar. É nele que se liga e desliga cada uma. -->
+	<script src="js/preparar.js"></script>
+
+	<!-- Começa as animações. O type="module" permite dividir o código em vários arquivos.
+	     Se algum deles não carregar, o onerror tira as classes das animações, e a página aparece completa, só que parada. -->
+	<script src="js/main.js" type="module" onerror="document.documentElement.className = ''"></script>
+</head>
+<body>
+	<!-- Menu, igual nas duas páginas. aria-current marca a página em que estamos -->
+	<header>
+		<nav aria-label="Principal">
+			<a href="index.html">Sobre mim</a>
+			<a href="projetos.html" aria-current="page">Projetos</a>
+		</nav>
+	</header>
+
+	<main>
+		<h1>Projetos</h1>
+
+		<!-- Projetos grandes: a imagem fica na div "capa" e o texto, na div "info", que desliza ao aparecer (js/deslizar.js).
+		     O id de cada projeto é o endereço usado pelos links da outra página, como projetos.html#gestos -->
+		<section id="principais">
+			<h2>Em destaque</h2>
+
+			<!-- loading="lazy": a imagem só é baixada perto de aparecer. width e height reservam o lugar dela, para a página não pular.
+			     alt vazio: a imagem é só ilustração, e o leitor de tela lê o título. -->
+			<article class="cartao-projeto" id="hamburgueria">
+				<div class="capa"><img class="provisoria" src="img/producao.png" width="642" height="482" loading="lazy" alt=""></div>
+				<div class="info">
+					<h3>Site de vendas para hamburgueria</h3>
+					<p>Neste projeto, vou desenvolver uma loja on-line completa para uma hamburgueria. O cliente poderá consultar o cardápio, montar o carrinho, pagar e acompanhar o pedido, enquanto o restaurante terá um painel próprio para cadastrar produtos, atualizar preços e controlar os pedidos recebidos.</p>
+					<p class="estado">Em desenvolvimento</p>
+				</div>
+			</article>
+
+			<article class="cartao-projeto" id="gestos">
+				<div class="capa"><img class="provisoria" src="img/producao.png" width="800" height="600" loading="lazy" alt=""></div>
+				<div class="info">
+					<h3>Comando por gestos</h3>
+					<p>Neste projeto, vou criar uma mão digital que acompanha, em tempo real, os movimentos da mão do usuário por meio da câmera. Em uma segunda etapa, pretendo transformar cada gesto em um comando, como avançar uma página ou pausar um vídeo, sem precisar de mouse ou teclado.</p>
+					<p class="estado">Em desenvolvimento</p>
+				</div>
+			</article>
+
+			<article class="cartao-projeto" id="clube-do-livro">
+				<div class="capa"><img class="provisoria" src="img/producao.png" width="642" height="483" loading="lazy" alt=""></div>
+				<div class="info">
+					<h3>Clube do livro</h3>
+					<p>A ideia deste projeto é aproximar pessoas que gostam de ler. No aplicativo, cada grupo poderá escolher um livro, definir metas, acompanhar o progresso dos participantes e conversar em um chat em tempo real sobre cada etapa da leitura.</p>
+					<p class="estado">Em desenvolvimento</p>
+				</div>
+			</article>
+		</section>
+
+		<!-- Próximos projetos: cartões simples, sem animação.
+		     A classe "planejado" muda a cor da bolinha do estado. Quando o projeto ficar pronto, use "pronto" -->
+		<section id="menores">
+			<h2>Próximos projetos</h2>
+
+			<article class="cartao-projeto" id="sistema-agricola">
+				<h3>Sistema de gestão agrícola</h3>
+				<p>Dados do clima, do solo e das plantas em um só painel, para o produtor administrar a propriedade.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+
+			<article class="cartao-projeto" id="ia-generativa">
+				<h3>IA para o produtor rural</h3>
+				<p>Integrada ao sistema agrícola, fará análises e recomendações e responderá às dúvidas do produtor.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+
+			<article class="cartao-projeto" id="tower-defense">
+				<h3>Tower defense em pixel art</h3>
+				<p>Jogo de estratégia em que o jogador posiciona torres para defender a base de ondas de inimigos.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+
+			<article class="cartao-projeto" id="cartas-xadrez">
+				<h3>Xadrez com cartas</h3>
+				<p>Mistura de dois jogos clássicos: a carta jogada define qual peça pode se mover.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+
+			<article class="cartao-projeto" id="calculadora">
+				<h3>Calculadora</h3>
+				<p>Operações básicas pelo teclado ou pelo toque, em qualquer tamanho de tela.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+
+			<article class="cartao-projeto" id="jogo-da-velha">
+				<h3>Jogo da velha</h3>
+				<p>O clássico para duas pessoas, com placar e indicação da vez.</p>
+				<p class="estado planejado">Planejado</p>
+			</article>
+		</section>
+	</main>
+
+	<footer>
+		<p>Samuel Oripes, 2026</p>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Samuel Oripes | Portfólio</title>
+	<meta name="description" content="Portfólio de Samuel Oripes, com projetos e contatos.">
+
+	<!-- Os estilos, do mais geral para o mais específico. A ordem importa: em caso de empate, vale o último. -->
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/componentes.css">
+	<link rel="stylesheet" href="css/paginas.css">
+	<link rel="stylesheet" href="css/animacoes.css">
+
+	<!-- Roda antes de a página aparecer e decide quais animações vão funcionar. É nele que se liga e desliga cada uma. -->
+	<script src="js/preparar.js"></script>
+
+	<!-- Começa as animações. O type="module" permite dividir o código em vários arquivos.
+	     Se algum deles não carregar, o onerror tira as classes das animações, e a página aparece completa, só que parada. -->
+	<script src="js/main.js" type="module" onerror="document.documentElement.className = ''"></script>
+</head>
+<body>
+	<!-- Menu, igual nas duas páginas. aria-current marca a página em que estamos, e o CSS usa essa marca para destacar o link. -->
+	<header>
+		<nav aria-label="Principal">
+			<a href="index.html" aria-current="page">Sobre mim</a>
+			<a href="projetos.html">Projetos</a>
+		</nav>
+	</header>
+
+	<main>
+		<!-- Apresentação: a frase da classe "cargo" é digitada (js/digitar.js) -->
+		<section id="apresentacao">
+			<p class="cargo">Desenvolvedor de software e estudante de Sistemas de Informação</p>
+			<h1>Samuel Oripes</h1>
+			<p>Comecei a programar por conta própria e hoje faço Sistemas de Informação na UFU. Tenho mais experiência com aplicações web e estou ampliando minha atuação para games, visão computacional e inteligência artificial.</p>
+			<div class="acoes">
+				<a class="botao" href="projetos.html">Ver projetos</a>
+				<a class="botao botao-contorno" href="#contato">Falar comigo</a>
+			</div>
+
+			<!-- A mão 3D (js/mao/). É um botão porque responde ao clique e, assim, também funciona pelo teclado.
+			     O canvas é a "folha" em que o JavaScript desenha os pontos de rastreio. O canvas da pele é criado pelo mao.js. -->
+			<button class="mao" type="button" aria-label="Mão animada: mostrar o próximo gesto"><canvas></canvas></button>
+		</section>
+
+		<!-- Projetos em destaque: um resumo. Cada título leva ao projeto na outra página -->
+		<section id="destaques">
+			<h2>Projetos em destaque</h2>
+			<div class="grade">
+				<!-- loading="lazy": a imagem só é baixada perto de aparecer. width e height reservam o lugar dela, para a página não pular.
+				     alt vazio: a imagem é só ilustração, e o leitor de tela lê o título. -->
+				<article class="cartao-projeto">
+					<div class="capa"><img class="provisoria" src="img/producao.png" width="642" height="482" loading="lazy" alt=""></div>
+					<div class="info">
+						<h3><a href="projetos.html#hamburgueria">Site de vendas para hamburgueria</a></h3>
+						<p>Loja on-line completa, do cardápio ao painel do restaurante.</p>
+					</div>
+				</article>
+				<article class="cartao-projeto">
+					<div class="capa"><img class="provisoria" src="img/producao.png" width="800" height="600" loading="lazy" alt=""></div>
+					<div class="info">
+						<h3><a href="projetos.html#gestos">Comando por gestos</a></h3>
+						<p>Uma mão digital que acompanha a sua pela câmera.</p>
+					</div>
+				</article>
+				<article class="cartao-projeto">
+					<div class="capa"><img class="provisoria" src="img/producao.png" width="642" height="483" loading="lazy" alt=""></div>
+					<div class="info">
+						<h3><a href="projetos.html#clube-do-livro">Clube do livro</a></h3>
+						<p>Grupos de leitura com chat em tempo real.</p>
+					</div>
+				</article>
+			</div>
+			<a href="projetos.html">Ver todos os projetos</a>
+		</section>
+
+		<!-- Conhecimentos: --cor é uma variável do CSS. Cada etiqueta informa a sua, e o componentes.css pinta a borda e o fundo -->
+		<section id="conhecimentos">
+			<h2>Conhecimentos</h2>
+			<p>Combino desenvolvimento de software e formação em gestão para criar sistemas viáveis e úteis para quem os utiliza.</p>
+			<div class="grade">
+				<div>
+					<h3>Web</h3>
+					<ul class="etiquetas">
+						<li style="--cor: #e34f26">HTML</li>
+						<li style="--cor: #2f8fdc">CSS</li>
+						<li style="--cor: #f7df1e">JavaScript</li>
+						<li style="--cor: #61dafb">React</li>
+						<li style="--cor: #5fa04e">Node.js</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Linguagens e dados</h3>
+					<ul class="etiquetas">
+						<li style="--cor: #a8b9cc">C</li>
+						<li style="--cor: #3f8fd2">C++</li>
+						<li style="--cor: #f89820">Java</li>
+						<li style="--cor: #e38c00">SQL</li>
+						<li style="--cor: #6f93f5">PostgreSQL</li>
+						<li style="--cor: #47a248">MongoDB</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Ferramentas</h3>
+					<ul class="etiquetas">
+						<li style="--cor: #f05032">Git</li>
+						<li style="--cor: #f5f1ff">GitHub</li>
+						<li style="--cor: #2496ed">Docker</li>
+						<li style="--cor: #23a8f2">VS Code</li>
+						<li style="--cor: #a259ff">Figma</li>
+						<li style="--cor: #4c9aff">Jira</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Carreira: a linha cresce com a rolagem, e o texto da classe "periodo" é digitado (js/carreira.js) -->
+		<section id="carreira">
+			<h2>Carreira</h2>
+			<ol class="linha-do-tempo">
+				<li>
+					<p class="periodo">2025 até hoje</p>
+					<h3>Bacharelado em Sistemas de Informação, UFU</h3>
+					<p>Graduação em andamento, com foco em computação, desenvolvimento de sistemas e gestão de projetos.</p>
+				</li>
+				<li>
+					<p class="periodo">Junho de 2025 a dezembro de 2026</p>
+					<h3>Auxiliar administrativo, Delupe Cosméticos</h3>
+					<p>Trabalhei na rotina administrativa enquanto cursava a graduação à noite, o que fortaleceu minha organização e meu compromisso com prazos.</p>
+				</li>
+				<li>
+					<p class="periodo">Abril a dezembro de 2024</p>
+					<h3>Formação Full Stack, DevClub</h3>
+					<p>Meu início na programação, por iniciativa própria, com projetos práticos da interface ao banco de dados.</p>
+				</li>
+				<li>
+					<p class="periodo">Fevereiro de 2023 a março de 2024</p>
+					<h3>Monitor de setor, AEFAN</h3>
+					<p>Coordenei as atividades práticas dos alunos e acompanhei o uso dos laboratórios, desenvolvendo liderança e comunicação.</p>
+				</li>
+				<li>
+					<p class="periodo">Agosto de 2022 a dezembro de 2023</p>
+					<h3>Técnico em Administração, AEFAN</h3>
+					<p>Formação em gestão de pessoas, logística, marketing, vendas e finanças.</p>
+				</li>
+			</ol>
+		</section>
+
+		<!-- Contato -->
+		<section id="contato">
+			<h2>Contato</h2>
+			<p>Estou em busca de oportunidades na área de tecnologia.</p>
+
+			<!-- O mesmo convite de duas formas. O CSS mostra uma só: as bolinhas (js/bolinhas.js) ou, se elas estiverem desligadas,
+			     o parágrafo. data-texto é a frase que as bolinhas escrevem, e aria-label é a que o leitor de tela lê. -->
+			<p class="convite">Vamos conversar?</p>
+			<canvas class="bolinhas" role="img" aria-label="Vamos conversar?" data-texto="Vamos conversar?"></canvas>
+
+			<div class="acoes">
+				<a class="botao" href="mailto:samuel.oripes.dev@gmail.com">E-mail</a>
+				<a class="botao botao-contorno" href="https://www.linkedin.com/in/samuel-oripes">LinkedIn</a>
+				<a class="botao botao-contorno" href="https://github.com/Samuel-Oripes">GitHub</a>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>Samuel Oripes, 2026</p>
+	</footer>
+</body>
+</html>

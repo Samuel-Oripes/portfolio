@@ -1,0 +1,144 @@
+/* Menu */
+header {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	padding: 14px var(--lado);
+	background: rgb(14 7 25 / 0.72);
+	backdrop-filter: blur(14px);
+	border-bottom: 1px solid var(--linha);
+}
+
+nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: 28px;
+}
+
+nav a {
+	padding: 8px 0;
+	color: var(--suave);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: color 0.3s, border-color 0.3s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+	color: var(--texto);
+	border-color: var(--texto);
+}
+
+/* Botões */
+.acoes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.botao {
+	display: inline-block;
+	padding: 12px 24px;
+	background: var(--violeta);
+	color: var(--texto);
+	border: 1px solid var(--violeta);
+	border-radius: 999px;
+	text-decoration: none;
+	transition: background 0.3s;
+}
+
+.botao:hover {
+	background: transparent;
+}
+
+.botao-contorno {
+	background: transparent;
+}
+
+.botao-contorno:hover {
+	background: var(--violeta);
+}
+
+/* Grade: quantas colunas couberem */
+.grade {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 24px;
+}
+
+/* Cartão de projeto */
+.cartao-projeto {
+	padding: 20px;
+	background: var(--painel);
+	border: 1px solid var(--linha);
+	border-radius: 16px;
+	transition: border-color 0.3s;
+}
+
+.cartao-projeto:hover {
+	border-color: var(--violeta-claro);
+}
+
+.cartao-projeto h3 {
+	margin-bottom: 12px;
+}
+
+.cartao-projeto p {
+	color: var(--suave);
+}
+
+/* Âmbar: em desenvolvimento. Verde: classe "pronto". Cinza: classe "planejado" */
+.cartao-projeto .estado {
+	--cor: #ffb454;
+	margin-top: 16px;
+	font-size: 14px;
+	color: var(--cor);
+}
+
+.cartao-projeto .estado::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	background: var(--cor);
+	border-radius: 50%;
+}
+
+.cartao-projeto .pronto {
+	--cor: #5fd38d;
+}
+
+.cartao-projeto .planejado {
+	--cor: var(--suave);
+}
+
+.capa {
+	aspect-ratio: 4 / 3;
+	margin-bottom: 20px;
+	background: var(--linha);
+	border-radius: 10px;
+}
+
+/* Etiquetas */
+.etiquetas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.etiquetas li {
+	padding: 6px 14px;
+	background: color-mix(in srgb, var(--cor) 18%, transparent);
+	border: 1px solid var(--cor);
+	border-radius: 999px;
+	color: var(--texto);
+}
+
+/* Rodapé */
+footer {
+	padding: 32px var(--lado);
+	border-top: 1px solid var(--linha);
+	color: var(--suave);
+}

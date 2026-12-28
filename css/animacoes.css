@@ -1,0 +1,266 @@
+/* ANIMAÇÕES: o que o JavaScript liga e desliga.
+   As classes "anima-..." são colocadas no <html> pelo preparar.js, uma para cada animação ligada.
+   Sem elas, a página aparece inteira e parada. Assim, nada fica escondido se o JavaScript falhar. */
+
+/* Os painéis começam fora do lugar. Isto impede que eles criem uma barra de rolagem para o lado */
+main {
+	overflow-x: clip;
+}
+
+/* As capas usam as imagens do design. cover preenche o espaço sem deformar a imagem */
+.capa img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: inherit;
+}
+
+/* Símbolo provisório, enquanto o projeto não fica pronto. contain mostra a imagem inteira, sem cortar,
+   e o padding deixa um espaço em volta, para ela ficar menor e no centro */
+.capa .provisoria {
+	object-fit: contain;
+	padding: 15%;
+}
+
+/* ---------- 1. Texto digitado ---------- */
+
+/* O que falta digitar fica invisível, mas ocupa o seu lugar, e a página não pula */
+.falta {
+	visibility: hidden;
+}
+
+/* O cursor que pisca depois da última letra. absolute faz com que ele não empurre o texto */
+.digitado.escrevendo::after {
+	content: "";
+	position: absolute;
+	width: 2px;
+	height: 1.1em;
+	margin: 0.2em 0 0 3px;
+	background: var(--violeta-claro);
+	animation: piscar 0.9s steps(2) infinite; /* steps(2): acende e apaga de uma vez, sem transição */
+}
+
+@keyframes piscar {
+	50% {
+		opacity: 0;
+	}
+}
+
+
+/* ---------- 2. Mão ---------- */
+
+/* Escondida, até o preparar.js dizer que ela está ligada */
+.mao {
+	display: none;
+}
+
+.anima-mao .mao {
+	display: block;
+}
+
+#apresentacao {
+	position: relative; /* em telas grandes, a mão se posiciona em relação a esta seção */
+}
+
+/* No celular, a mão fica abaixo do texto */
+.mao {
+	position: relative;
+	width: 100%;
+	height: 380px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	touch-action: pan-y; /* deslizar o dedo sobre a mão continua rolando a página */
+}
+
+/* Os dois canvas, ou a imagem do plano B, ocupam o botão inteiro, um sobre o outro. inset: 0 encosta nos quatro lados */
+.mao canvas,
+.mao img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* A imagem do plano B fica no mesmo lugar e do mesmo tamanho da mão animada */
+.mao img {
+	object-fit: contain;
+	object-position: 50% 60%;
+	animation: surgir 0.6s;
+}
+
+@keyframes surgir {
+	from {
+		opacity: 0;
+	}
+}
+
+.mao:disabled {
+	cursor: default;
+}
+
+/* O contorno só aparece para quem navega pelo teclado */
+.mao:focus-visible {
+	outline: 2px solid var(--violeta-claro);
+	border-radius: 16px;
+}
+
+/* Em telas maiores, a mão vai para a direita, atrás do texto e dos botões */
+@media (min-width: 800px) {
+	.mao {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 56%;
+		height: 100%;
+	}
+
+	#apresentacao > :not(.mao) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+
+/* ---------- 3. Carreira ---------- */
+
+.anima-carreira .linha-do-tempo {
+	position: relative;
+}
+
+/* A linha que cresce, por cima da linha fina. --progresso vai de 0 a 1 e é calculado pelo carreira.js */
+.anima-carreira .linha-do-tempo::before {
+	content: "";
+	position: absolute;
+	left: -2px;
+	top: 0;
+	width: 3px;
+	height: calc(var(--progresso, 0) * 100%);
+	background: linear-gradient(transparent, var(--violeta) 30%, var(--violeta-claro));
+	border-radius: 3px;
+	box-shadow: 0 6px 18px var(--violeta);
+}
+
+/* Os pontos começam apagados. A classe "aceso" entra quando a linha chega neles */
+.anima-carreira .linha-do-tempo li::before {
+	background: var(--linha);
+	transition: background 0.4s, box-shadow 0.4s;
+}
+
+.anima-carreira .linha-do-tempo li.aceso::before {
+	background: var(--violeta-claro);
+	box-shadow: 0 0 0 5px rgb(115 54 240 / 0.35), 0 0 22px var(--violeta);
+}
+
+/* O texto de cada etapa também começa mais apagado */
+.anima-carreira .linha-do-tempo li > * {
+	transition: opacity 0.6s;
+}
+
+.anima-carreira .linha-do-tempo li:not(.aceso) > * {
+	opacity: 0.35;
+}
+
+
+/* ---------- 4. Escrita com bolinhas ---------- */
+
+/* Aparece só um dos dois: o canvas, com a animação ligada, ou o parágrafo "convite", com ela desligada */
+.bolinhas {
+	display: none;
+	width: min(100%, 940px);
+	height: 170px;
+	margin: 0 auto 24px;
+	touch-action: pan-y;
+}
+
+.anima-bolinhas .bolinhas {
+	display: block;
+}
+
+.anima-bolinhas .convite {
+	display: none;
+}
+
+/* No celular a frase ocupa duas linhas e precisa de mais altura */
+@media (max-width: 599px) {
+	.bolinhas {
+		height: 190px;
+	}
+}
+
+
+/* ---------- 5. Painéis dos projetos ---------- */
+
+/* --de é a distância de onde o painel vem: da direita. Nos projetos pares, ela é negativa: vem da esquerda */
+#principais .cartao-projeto {
+	--de: 180px;
+}
+
+#principais .cartao-projeto:nth-of-type(even) {
+	--de: -180px;
+}
+
+/* No celular, a distância é menor */
+@media (max-width: 799px) {
+	#principais .cartao-projeto {
+		--de: 60px;
+	}
+
+	#principais .cartao-projeto:nth-of-type(even) {
+		--de: -60px;
+	}
+}
+
+/* Antes de o cartão receber a classe "chegou", o painel está invisível e fora do lugar */
+.anima-paineis #principais .cartao-projeto:not(.chegou) .info {
+	opacity: 0;
+	transform: translateX(var(--de));
+}
+
+/* O texto dentro dele está um pouco mais longe */
+.anima-paineis #principais .cartao-projeto:not(.chegou) .info > * {
+	opacity: 0;
+	transform: translateX(calc(var(--de) * 0.3));
+}
+
+/* A transição faz o caminho até o lugar final. A curva cubic-bezier começa rápida e termina devagar */
+.anima-paineis #principais .info {
+	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s;
+}
+
+.anima-paineis #principais .info > * {
+	transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s;
+}
+
+/* O título, o texto e o estado chegam um depois do outro */
+.anima-paineis #principais .info > :nth-child(1) {
+	transition-delay: 0.25s;
+}
+
+.anima-paineis #principais .info > :nth-child(2) {
+	transition-delay: 0.37s;
+}
+
+.anima-paineis #principais .info > :nth-child(3) {
+	transition-delay: 0.49s;
+}
+
+
+/* ---------- 6. Próximos projetos ---------- */
+
+/* Antes de receber a classe "chegou", o cartão está invisível e um pouco menor, com 85% do tamanho.
+   scale diminui a partir do centro. O lugar do cartão na página não muda, então nada em volta se mexe */
+.anima-menores #menores .cartao-projeto:not(.chegou) {
+	opacity: 0;
+	transform: scale(0.85);
+}
+
+/* Ele cresce até o tamanho certo. --espera é o tempo da cascata, calculado pelo deslizar.js.
+   border-color repete a transição do componentes.css, porque esta regra substitui aquela, e não espera: a borda reage na hora ao mouse */
+.anima-menores #menores .cartao-projeto {
+	transition:
+		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--espera, 0s),
+		opacity 0.5s var(--espera, 0s),
+		border-color 0.3s;
+}

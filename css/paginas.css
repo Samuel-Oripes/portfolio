@@ -1,0 +1,153 @@
+/* As duas páginas */
+main section {
+	padding: clamp(32px, 5vw, 72px) 0;
+}
+
+main section > h2 {
+	margin-bottom: 32px;
+}
+
+/* Sobre mim: apresentação */
+#apresentacao {
+	min-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 24px;
+	background: radial-gradient(closest-side at 70% 50%, rgb(115 54 240 / 0.5), transparent);
+}
+
+#apresentacao p {
+	max-width: 520px;
+	color: var(--suave);
+}
+
+#apresentacao .cargo {
+	color: var(--violeta-claro);
+}
+
+/* Sobre mim: destaques e conhecimentos */
+#destaques .grade {
+	margin-bottom: 32px;
+}
+
+#conhecimentos > p {
+	max-width: 640px;
+	margin-bottom: 40px;
+	color: var(--suave);
+}
+
+/* Sobre mim: carreira */
+.linha-do-tempo {
+	max-width: 720px;
+	border-left: 1px solid var(--linha);
+}
+
+.linha-do-tempo li {
+	position: relative;
+	padding: 0 0 40px 32px;
+}
+
+.linha-do-tempo li:last-child {
+	padding-bottom: 0;
+}
+
+.linha-do-tempo li::before {
+	content: "";
+	position: absolute;
+	left: -6px;
+	top: 8px;
+	width: 11px;
+	height: 11px;
+	background: var(--violeta-claro);
+	border-radius: 50%;
+}
+
+.linha-do-tempo h3 {
+	margin: 4px 0 8px;
+}
+
+.linha-do-tempo p {
+	color: var(--suave);
+}
+
+.linha-do-tempo .periodo {
+	font-size: 14px;
+	color: var(--violeta-claro);
+}
+
+/* Sobre mim: contato */
+#contato {
+	text-align: center;
+}
+
+#contato p {
+	margin-bottom: 24px;
+	color: var(--suave);
+}
+
+#contato .acoes {
+	justify-content: center;
+}
+
+/* Projetos */
+#principais,
+#menores {
+	display: grid;
+	gap: 24px;
+}
+
+/* Telas a partir de 800px */
+@media (min-width: 800px) {
+	#menores {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	#menores h2 {
+		grid-column: 1 / -1;
+	}
+
+	#principais {
+		gap: 72px;
+	}
+
+	/* O cartão vira só uma grade: o painel passa a ser o texto */
+	#principais .cartao-projeto {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		align-items: center;
+		padding: 0;
+		background: none;
+		border: none;
+	}
+
+	#principais .capa {
+		grid-column: 1 / 8;
+		grid-row: 1;
+		margin: 0;
+		border: 1px solid var(--linha);
+		border-radius: 16px;
+		box-shadow: 0 0 60px rgb(115 54 240 / 0.2);
+	}
+
+	#principais .info {
+		grid-column: 7 / 13;
+		grid-row: 1;
+		z-index: 1;
+		padding: 32px;
+		background: rgb(30 17 53 / 0.88);
+		backdrop-filter: blur(12px);
+		border: 1px solid var(--linha);
+		border-radius: 16px;
+	}
+
+	/* Projetos pares: a capa vai para a direita */
+	#principais .cartao-projeto:nth-of-type(even) .capa {
+		grid-column: 6 / 13;
+	}
+
+	#principais .cartao-projeto:nth-of-type(even) .info {
+		grid-column: 1 / 7;
+	}
+}
