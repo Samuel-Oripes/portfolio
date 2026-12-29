@@ -29,7 +29,7 @@ export function carregarMao(botao, calmo) {
 // Plano B: põe uma imagem no lugar da animação.
 export function imagemParada(botao) {
 	const imagem = new Image();
-	imagem.src = 'img/mao.webp'; // o caminho parte da página HTML, e não deste arquivo
+	imagem.src = '../img/mao.webp'; // o caminho parte da página HTML, e não deste arquivo
 	imagem.alt = 'Mão com pontos de rastreio nas articulações';
 	botao.replaceChildren(imagem);
 	botao.removeAttribute('aria-label'); // agora quem descreve é o alt da imagem
