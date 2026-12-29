@@ -2,7 +2,7 @@
 
 Meu site pessoal, com apresentação, conhecimentos, carreira, projetos e contatos. Foi feito com HTML, CSS e JavaScript puros, sem frameworks nem bibliotecas.
 
-**[Acessar o site](https://samuel-oripes.github.io/portifolio/)**
+**[Acessar o site](https://samuel-oripes.github.io/portfolio/)**
 
 ## Destaques
 
@@ -29,7 +29,7 @@ O JavaScript usa módulos, que precisam de um servidor local.
 1. Clone o repositório:
 
    ```
-   git clone https://github.com/Samuel-Oripes/portifolio.git
+   git clone https://github.com/Samuel-Oripes/portfolio.git
    ```
 
 2. Abra a pasta no VS Code e inicie a extensão Live Server.
